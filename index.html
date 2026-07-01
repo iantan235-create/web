@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSpring — Learn AI. Grow Skills. Unlock Opportunities.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2a47;
+    --navy-800:#143a5f;
+    --navy-600:#1e4d78;
+    --spring:#5cb646;
+    --spring-bright:#6ec95a;
+    --spring-soft:#e8f5e3;
+    --ink:#0e1b26;
+    --slate:#5a6b78;
+    --cloud:#f5f8fa;
+    --line:#e4ebef;
+    --white:#ffffff;
+    --radius:18px;
+    --shadow-sm:0 2px 10px rgba(14,42,71,.06);
+    --shadow-md:0 14px 40px rgba(14,42,71,.10);
+    --shadow-lg:0 30px 70px rgba(14,42,71,.16);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.logo{font-family:'Sora',sans-serif;letter-spacing:-.02em;line-height:1.1}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  section{position:relative}
+
+  /* ---------- prototype ribbon ---------- */
+  .proto{
+    background:var(--navy);color:#cfe3f5;text-align:center;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:7px 12px;font-weight:500;
+  }
+  .proto b{color:var(--spring-bright);font-weight:600}
+
+  /* ---------- logo ---------- */
+  .logo{font-size:24px;font-weight:800;display:inline-flex;align-items:center;gap:2px}
+  .logo .s1{color:var(--navy)}
+  .logo .s2{color:var(--spring);position:relative}
+  .leaf{width:13px;height:13px;display:inline-block;margin-left:-2px;transform:translateY(-8px) rotate(8deg)}
+  .footer .logo .s1{color:#fff}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-size:15px;font-weight:500;color:var(--navy-800);opacity:.85;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    font-family:'Sora',sans-serif;font-weight:600;font-size:15px;
+    padding:12px 22px;border-radius:100px;border:1.5px solid transparent;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s;
+  }
+  .btn-primary{background:var(--spring);color:#fff;box-shadow:0 8px 22px rgba(92,182,70,.32)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(92,182,70,.42)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+  .btn-light{background:#fff;color:var(--navy)}
+  .btn-light:hover{transform:translateY(-2px)}
+  .btn-lg{padding:16px 30px;font-size:16.5px}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px;padding:6px}
+  .menu-btn span{width:24px;height:2.5px;background:var(--navy);border-radius:2px}
+
+  .link-login{font-size:15px;font-weight:600;color:var(--navy)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:74px 0 90px;background:
+      radial-gradient(1100px 500px at 88% -8%, var(--spring-soft), transparent 60%),
+      linear-gradient(180deg,#fff, var(--cloud));
+    overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);
+    padding:7px 15px 7px 11px;border-radius:100px;font-size:13.5px;font-weight:600;color:var(--navy-600);
+    box-shadow:var(--shadow-sm);margin-bottom:24px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--spring);box-shadow:0 0 0 4px rgba(92,182,70,.18)}
+  .hero h1{font-size:57px;font-weight:800;color:var(--navy);margin-bottom:22px}
+  .hero h1 .hl{color:var(--spring);position:relative;white-space:nowrap}
+  .hero h1 .hl svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+  .hero p.lead{font-size:19px;color:var(--slate);max-width:520px;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .hero-stats{display:flex;gap:38px}
+  .hero-stats .n{font-family:'Sora',sans-serif;font-size:30px;font-weight:700;color:var(--navy)}
+  .hero-stats .l{font-size:13.5px;color:var(--slate);margin-top:2px}
+
+  /* hero visual — phone with app */
+  .hero-visual{position:relative;display:flex;justify-content:center}
+  .blob{position:absolute;inset:-30px;background:
+      radial-gradient(closest-side, rgba(92,182,70,.16), transparent);z-index:0}
+  .phone{position:relative;z-index:2;width:290px;background:var(--navy);border-radius:40px;padding:12px;
+    box-shadow:var(--shadow-lg)}
+  .phone-screen{background:#fff;border-radius:30px;overflow:hidden}
+  .app-top{background:var(--navy);color:#fff;padding:18px 18px 22px}
+  .app-hello{font-size:12.5px;opacity:.7}
+  .app-name{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;margin-top:2px}
+  .app-search{background:rgba(255,255,255,.14);border-radius:10px;padding:9px 12px;font-size:12px;color:#cfe3f5;margin-top:14px}
+  .app-body{padding:16px}
+  .app-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin:2px 0 10px}
+  .app-course{display:flex;gap:11px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:13px;margin-bottom:9px}
+  .app-course .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:18px}
+  .ic.g{background:var(--spring-soft)}
+  .ic.n{background:#e7eef6}
+  .app-course .t{font-family:'Sora',sans-serif;font-weight:600;font-size:13px;color:var(--navy)}
+  .app-course .m{font-size:11px;color:var(--slate)}
+  .app-prog{height:5px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+  .app-prog i{display:block;height:100%;background:var(--spring);border-radius:4px}
+  .app-cta{background:var(--spring);color:#fff;text-align:center;font-family:'Sora',sans-serif;font-weight:600;
+    font-size:13px;padding:12px;border-radius:12px;margin-top:4px}
+  /* floating AI chip */
+  .ai-chip{position:absolute;z-index:3;right:-26px;top:78px;background:#fff;border-radius:16px;padding:13px 15px;
+    box-shadow:var(--shadow-md);width:186px;border:1px solid var(--line)}
+  .ai-chip .head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .ai-chip .spark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--navy-600));
+    color:#fff;display:grid;place-items:center;font-size:14px}
+  .ai-chip .who{font-family:'Sora',sans-serif;font-size:12.5px;font-weight:700;color:var(--navy)}
+  .ai-chip p{font-size:11.5px;color:var(--slate);line-height:1.45}
+  .badge-float{position:absolute;z-index:3;left:-30px;bottom:60px;background:var(--navy);color:#fff;border-radius:14px;
+    padding:11px 15px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px}
+  .badge-float .b-n{font-family:'Sora',sans-serif;font-weight:700;font-size:18px;line-height:1}
+  .badge-float .b-l{font-size:10.5px;opacity:.75;line-height:1.2}
+
+  /* ---------- marquee / trust ---------- */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;padding:20px 0}
+  .trust .wrap{display:flex;align-items:center;gap:30px;flex-wrap:wrap;justify-content:center}
+  .trust span{font-size:13.5px;color:var(--slate);font-weight:500}
+  .trust b{color:var(--navy);font-weight:700}
+
+  /* ---------- section head ---------- */
+  .sec{padding:96px 0}
+  .sec-cloud{background:var(--cloud)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--spring);margin-bottom:14px}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--spring);border-radius:2px}
+  .sec-head{max-width:640px;margin-bottom:52px}
+  .sec-head.center{margin:0 auto 56px;text-align:center}
+  .sec-head.center .kicker{justify-content:center}
+  .sec-head h2{font-size:40px;font-weight:800;color:var(--navy);margin-bottom:16px}
+  .sec-head p{font-size:17.5px;color:var(--slate)}
+
+  /* ---------- courses ---------- */
+  .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .card-top{padding:22px 22px 0;display:flex;justify-content:space-between;align-items:flex-start}
+  .level{font-size:12px;font-weight:700;padding:5px 11px;border-radius:100px;letter-spacing:.03em}
+  .lv-beg{background:var(--spring-soft);color:#3f8a2e}
+  .lv-int{background:#e7eef6;color:var(--navy-600)}
+  .lv-adv{background:#fdefe3;color:#c06a25}
+  .course-ic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:22px}
+  .card-body{padding:16px 22px 22px;flex:1;display:flex;flex-direction:column}
+  .card-body h3{font-size:20px;color:var(--navy);margin-bottom:8px}
+  .card-body p{font-size:14.5px;color:var(--slate);margin-bottom:16px;flex:1}
+  .meta{display:flex;gap:16px;font-size:13px;color:var(--slate);margin-bottom:18px}
+  .meta i{font-style:normal;font-weight:600;color:var(--navy)}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line)}
+  .price{font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:var(--navy)}
+  .price s{font-size:14px;color:var(--slate);font-weight:400;margin-right:6px}
+  .price-mo{font-size:13px;color:var(--slate);font-weight:400}
+  .enrol{font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--spring)}
+  .enrol:hover{text-decoration:underline}
+
+  /* ---------- AI feature ---------- */
+  .ai-sec{background:var(--navy);color:#fff;padding:96px 0;overflow:hidden;position:relative}
+  .ai-sec::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(700px 340px at 12% 110%, rgba(92,182,70,.22), transparent 60%),
+      radial-gradient(600px 300px at 100% -10%, rgba(30,77,120,.6), transparent 60%);}
+  .ai-grid{position:relative;z-index:2;display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+  .ai-sec .kicker{color:var(--spring-bright)}
+  .ai-sec h2{font-size:40px;color:#fff;margin-bottom:18px}
+  .ai-sec .lead{font-size:17.5px;color:#b9cee0;margin-bottom:28px;max-width:460px}
+  .ai-feats{display:grid;gap:16px}
+  .ai-feat{display:flex;gap:15px;align-items:flex-start}
+  .ai-feat .fi{width:42px;height:42px;border-radius:11px;background:rgba(92,182,70,.16);color:var(--spring-bright);
+    display:grid;place-items:center;font-size:19px;flex:none}
+  .ai-feat h4{font-size:17px;color:#fff;margin-bottom:3px}
+  .ai-feat p{font-size:14.5px;color:#a9c0d4}
+
+  /* chat mock */
+  .chat{background:#fff;border-radius:24px;box-shadow:var(--shadow-lg);overflow:hidden;color:var(--ink)}
+  .chat-head{background:var(--navy-800);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+  .chat-head .av{width:36px;height:36px;border-radius:10px;background:var(--spring);display:grid;place-items:center;font-size:18px}
+  .chat-head .nm{font-family:'Sora',sans-serif;font-weight:700;font-size:15px}
+  .chat-head .st{font-size:12px;color:#a9c0d4;display:flex;align-items:center;gap:6px}
+  .chat-head .st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--spring-bright)}
+  .chat-body{padding:20px;background:var(--cloud);display:flex;flex-direction:column;gap:12px}
+  .bubble{max-width:78%;padding:11px 15px;font-size:14px;border-radius:15px;line-height:1.5}
+  .b-ai{background:#fff;border:1px solid var(--line);color:var(--ink);align-self:flex-start;border-bottom-left-radius:5px}
+  .b-me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+  .chat-in{display:flex;gap:10px;padding:14px 16px;background:#fff;border-top:1px solid var(--line);align-items:center}
+  .chat-in .fld{flex:1;background:var(--cloud);border-radius:100px;padding:10px 16px;font-size:13.5px;color:var(--slate)}
+  .chat-in .snd{width:40px;height:40px;border-radius:50%;background:var(--spring);color:#fff;display:grid;place-items:center;font-size:16px}
+
+  /* ---------- values ---------- */
+  .val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .val{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:border-color .2s,transform .2s}
+  .val:hover{border-color:var(--spring);transform:translateY(-4px)}
+  .val .vi{width:52px;height:52px;border-radius:14px;background:var(--spring-soft);display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+  .val h3{font-size:19px;color:var(--navy);margin-bottom:9px}
+  .val p{font-size:14.5px;color:var(--slate)}
+
+  /* ---------- partnership band ---------- */
+  .partner{background:linear-gradient(120deg,var(--spring),#4aa338);color:#fff;border-radius:26px;
+    padding:52px 54px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .partner::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+    background:rgba(255,255,255,.12)}
+  .partner .kicker{color:#eafbe4}
+  .partner .kicker::before{background:#fff}
+  .partner h2{font-size:34px;color:#fff;margin-bottom:14px}
+  .partner p{font-size:16.5px;color:#eafbe4;max-width:420px}
+  .partner .p-actions{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px}
+  .partner .stat-row{display:flex;gap:30px;margin-top:6px}
+  .partner .stat-row .n{font-family:'Sora',sans-serif;font-size:28px;font-weight:700}
+  .partner .stat-row .l{font-size:12.5px;color:#eafbe4;opacity:.9}
+
+  /* ---------- testimonials ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow-sm)}
+  .stars{color:var(--spring);font-size:15px;letter-spacing:2px;margin-bottom:14px}
+  .quote p{font-size:15px;color:var(--ink);margin-bottom:20px}
+  .who{display:flex;align-items:center;gap:12px}
+  .who .pf{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:'Sora',sans-serif;
+    font-weight:700;color:#fff;font-size:16px}
+  .who .nm{font-family:'Sora',sans-serif;font-weight:600;font-size:15px;color:var(--navy)}
+  .who .rl{font-size:13px;color:var(--slate)}
+
+  /* ---------- final cta ---------- */
+  .final{background:
+      radial-gradient(700px 320px at 50% -10%, var(--spring-soft), transparent 60%),var(--cloud);
+    text-align:center;padding:100px 0}
+  .final h2{font-size:46px;color:var(--navy);margin-bottom:18px;max-width:720px;margin-inline:auto}
+  .final p{font-size:18px;color:var(--slate);max-width:520px;margin:0 auto 32px}
+  .final .fa{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .final small{display:block;margin-top:18px;font-size:13.5px;color:var(--slate)}
+
+  /* ---------- footer ---------- */
+  .footer{background:var(--navy);color:#b9cee0;padding:70px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer .logo{margin-bottom:16px}
+  .footer .about{font-size:14.5px;max-width:280px;margin-bottom:20px}
+  .socials{display:flex;gap:10px}
+  .socials a{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center;
+    color:#dce8f2;transition:background .2s,transform .2s}
+  .socials a:hover{background:var(--spring);transform:translateY(-3px)}
+  .socials svg{width:18px;height:18px}
+  .foot-col h4{font-family:'Sora',sans-serif;color:#fff;font-size:15px;margin-bottom:16px}
+  .foot-col a{display:block;font-size:14.5px;margin-bottom:11px;transition:color .2s}
+  .foot-col a:hover{color:var(--spring-bright)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:13px;flex-wrap:wrap;gap:10px}
+
+  /* ---------- floating chatbot widget ---------- */
+  .fab{position:fixed;right:26px;bottom:26px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  .fab-panel{width:320px;background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;
+    transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:all .25s ease;transform-origin:bottom right}
+  .fab-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
+  .fab-btn{width:60px;height:60px;border-radius:50%;background:var(--spring);color:#fff;border:0;cursor:pointer;
+    box-shadow:0 12px 30px rgba(92,182,70,.45);display:grid;place-items:center;transition:transform .2s}
+  .fab-btn:hover{transform:scale(1.06)}
+  .fab-btn svg{width:26px;height:26px}
+  .fab-head{background:var(--navy);color:#fff;padding:16px 18px}
+  .fab-head .who{display:flex;align-items:center;gap:10px}
+  .fab-head .av{width:34px;height:34px;border-radius:9px;background:var(--spring);display:grid;place-items:center;font-size:16px;color:#fff}
+  .fab-head .nm{font-family:'Sora',sans-serif;font-weight:700;font-size:14.5px;color:#fff}
+  .fab-head .st{font-size:11.5px;color:#a9c0d4}
+  .fab-body{padding:16px;background:var(--cloud);display:flex;flex-direction:column;gap:10px;max-height:230px;overflow:auto}
+  .fab-body .bubble{font-size:13px;max-width:85%}
+  .fab-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px;background:var(--cloud)}
+  .fab-chips button{font-size:12px;background:#fff;border:1px solid var(--line);color:var(--navy-600);
+    padding:7px 12px;border-radius:100px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+  .fab-chips button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .fab-foot{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid var(--line);align-items:center}
+  .fab-foot .fld{flex:1;background:var(--cloud);border-radius:100px;padding:9px 14px;font-size:13px;color:var(--slate)}
+  .fab-foot .snd{width:36px;height:36px;border-radius:50%;background:var(--spring);color:#fff;display:grid;place-items:center;font-size:14px;flex:none;cursor:pointer}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero-visual{order:-1}
+    .ai-grid,.partner{grid-template-columns:1fr}
+    .course-grid,.quotes{grid-template-columns:1fr 1fr}
+    .val-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:46px}
+  }
+  @media(max-width:640px){
+    .nav-links,.link-login{display:none}
+    .menu-btn{display:flex}
+    .hero h1{font-size:37px}
+    .sec-head h2,.ai-sec h2,.final h2{font-size:30px}
+    .course-grid,.quotes,.val-grid,.foot-grid{grid-template-columns:1fr}
+    .hero-stats{gap:24px}
+    .partner{padding:38px 28px}
+    .sec{padding:64px 0}
+    .fab-panel{width:calc(100vw - 40px)}
+  }
+</style>
+</head>
+<body>
+
+<div class="proto">Interactive prototype · <b>MKT61404 Individual Assignment</b> · SkillSpring concept</div>
+
+<!-- NAV -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo"><span class="s1">Skill</span><span class="s2">Spring<svg class="leaf" viewBox="0 0 24 24" fill="#5cb646"><path d="M12 2C6 6 4 12 6 18c6-2 10-8 12-16-3 1-5 3-6 6-1-2-1-4 0-6z"/></svg></span></a>
+      <div class="nav-links">
+        <a href="#courses">Courses</a>
+        <a href="#ai">AI Tutor</a>
+        <a href="#why">Why Us</a>
+        <a href="#partners">For Schools</a>
+        <a href="#stories">Stories</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#" class="link-login">Log in</a>
+        <a href="#final" class="btn btn-primary">Start free trial</a>
+        <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> Built for Gen Z · Powered by AI</span>
+      <h1>Education is the key to unlocking
+        <span class="hl">opportunities
+          <svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 9C60 3 150 2 298 6" stroke="#5cb646" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        </span>.</h1>
+      <p class="lead">Learn real, job-ready AI skills at a price every student can afford — from your very first prompt to building your own models. No degree required. Just curiosity.</p>
+      <div class="hero-actions">
+        <a href="#final" class="btn btn-primary btn-lg">Start learning free</a>
+        <a href="#courses" class="btn btn-ghost btn-lg">Browse courses</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="n">40+</div><div class="l">AI courses</div></div>
+        <div><div class="n">12k+</div><div class="l">Learners growing</div></div>
+        <div><div class="n">4.8★</div><div class="l">Average rating</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="app-top">
+            <div class="app-hello">Good evening 👋</div>
+            <div class="app-name">Keep growing, Amira</div>
+            <div class="app-search">🔍 What do you want to learn today?</div>
+          </div>
+          <div class="app-body">
+            <div class="app-label">Continue learning</div>
+            <div class="app-course">
+              <div class="ic g">🤖</div>
+              <div style="flex:1">
+                <div class="t">AI for Absolute Beginners</div>
+                <div class="m">Module 4 of 8 · 62% done</div>
+                <div class="app-prog"><i style="width:62%"></i></div>
+              </div>
+            </div>
+            <div class="app-label" style="margin-top:14px">Recommended for you</div>
+            <div class="app-course">
+              <div class="ic n">✨</div>
+              <div style="flex:1">
+                <div class="t">Prompt Engineering 101</div>
+                <div class="m">Beginner · 3 hrs</div>
+              </div>
+            </div>
+            <div class="app-cta">Ask your AI tutor →</div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-chip">
+        <div class="head"><span class="spark">✦</span><span class="who">SkillSpring AI</span></div>
+        <p>“Based on your goal, try the Prompt Engineering track next — want me to enrol you?”</p>
+      </div>
+      <div class="badge-float">
+        <div class="b-n">24/7</div>
+        <div class="b-l">AI tutor<br>always on</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <span><b>No prior coding</b> needed</span>
+    <span>•</span>
+    <span>Learn on <b>any device</b></span>
+    <span>•</span>
+    <span>Certificates on completion</span>
+    <span>•</span>
+    <span>Student prices from <b>RM19/mo</b></span>
+    <span>•</span>
+    <span>Free trial, <b>no card required</b></span>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section class="sec" id="courses">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">From beginner to native</span>
+      <h2>Courses that turn “I’m curious” into “I can build that”</h2>
+      <p>Every course is practical and project-based — you leave with skills you can use in your studies, side hustle, or first job.</p>
+    </div>
+    <div class="course-grid">
+
+      <div class="card">
+        <div class="card-top"><div class="course-ic">🌱</div><span class="level lv-beg">Beginner</span></div>
+        <div class="card-body">
+          <h3>AI for Absolute Beginners</h3>
+          <p>Understand what AI really is and start using tools like ChatGPT with confidence — no jargon, no maths degree.</p>
+          <div class="meta"><span><i>8</i> modules</span><span><i>6</i> hours</span><span><i>Cert</i></span></div>
+          <div class="card-foot">
+            <div class="price"><s>RM149</s>RM89</div>
+            <a href="#" class="enrol">Enrol →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="course-ic">✨</div><span class="level lv-beg">Beginner</span></div>
+        <div class="card-body">
+          <h3>Prompt Engineering 101</h3>
+          <p>Write prompts that actually work. Learn the patterns that get better results from any AI tool, every time.</p>
+          <div class="meta"><span><i>6</i> modules</span><span><i>4</i> hours</span><span><i>Cert</i></span></div>
+          <div class="card-foot">
+            <div class="price"><s>RM129</s>RM79</div>
+            <a href="#" class="enrol">Enrol →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="course-ic">📊</div><span class="level lv-int">Intermediate</span></div>
+        <div class="card-body">
+          <h3>Generative AI in Practice</h3>
+          <p>Build real projects — chatbots, content tools and image generators — and put them straight into your portfolio.</p>
+          <div class="meta"><span><i>10</i> modules</span><span><i>9</i> hours</span><span><i>Cert</i></span></div>
+          <div class="card-foot">
+            <div class="price"><s>RM219</s>RM149</div>
+            <a href="#" class="enrol">Enrol →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="course-ic">💼</div><span class="level lv-int">Intermediate</span></div>
+        <div class="card-body">
+          <h3>AI for Your Career</h3>
+          <p>Use AI to write standout resumes, ace interviews and work faster — the edge every fresh grad needs right now.</p>
+          <div class="meta"><span><i>7</i> modules</span><span><i>5</i> hours</span><span><i>Cert</i></span></div>
+          <div class="card-foot">
+            <div class="price"><s>RM159</s>RM99</div>
+            <a href="#" class="enrol">Enrol →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="course-ic">🧠</div><span class="level lv-adv">Advanced</span></div>
+        <div class="card-body">
+          <h3>Machine Learning Essentials</h3>
+          <p>Go under the hood. Train your own models with Python and understand how modern AI really learns from data.</p>
+          <div class="meta"><span><i>12</i> modules</span><span><i>14</i> hours</span><span><i>Cert</i></span></div>
+          <div class="card-foot">
+            <div class="price"><s>RM299</s>RM199</div>
+            <a href="#" class="enrol">Enrol →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><div class="course-ic">🚀</div><span class="level lv-adv">Advanced</span></div>
+        <div class="card-body">
+          <h3>Build & Ship an AI App</h3>
+          <p>Capstone track: take an idea to a live AI product you can show employers, clients or investors.</p>
+          <div class="meta"><span><i>11</i> modules</span><span><i>16</i> hours</span><span><i>Cert</i></span></div>
+          <div class="card-foot">
+            <div class="price"><s>RM349</s>RM229</div>
+            <a href="#" class="enrol">Enrol →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AI TUTOR -->
+<section class="ai-sec" id="ai">
+  <div class="wrap ai-grid">
+    <div>
+      <span class="kicker">Meet your SkillSpring AI tutor</span>
+      <h2>An AI that teaches AI — right beside you, 24/7</h2>
+      <p class="lead">Stuck at midnight? Not sure where to start? Your AI tutor answers questions, recommends your next course, and turns every lesson into practice made just for you.</p>
+      <div class="ai-feats">
+        <div class="ai-feat">
+          <div class="fi">💬</div>
+          <div><h4>Ask anything, anytime</h4><p>Instant, friendly answers on any topic, fee or lesson — no waiting for office hours.</p></div>
+        </div>
+        <div class="ai-feat">
+          <div class="fi">🧭</div>
+          <div><h4>A path built around you</h4><p>Recommends the right courses based on your goals, level and pace.</p></div>
+        </div>
+        <div class="ai-feat">
+          <div class="fi">📝</div>
+          <div><h4>Practice that fits you</h4><p>Generates quizzes and short summaries on exactly what you find hard.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat">
+      <div class="chat-head">
+        <div class="av">✦</div>
+        <div><div class="nm">SkillSpring AI</div><div class="st">Online now</div></div>
+      </div>
+      <div class="chat-body">
+        <div class="bubble b-ai">Hi Amira 👋 You finished Module 4 of AI for Beginners — nice work! Want a quick 3-question recap?</div>
+        <div class="bubble b-me">Yes please. Also I want to learn AI for my resume 😅</div>
+        <div class="bubble b-ai">Perfect timing. I’d suggest <b>AI for Your Career</b> next — it covers exactly that. Shall I add it to your path?</div>
+        <div class="bubble b-me">Add it 🙌</div>
+        <div class="bubble b-ai">Done! It’s in your dashboard. Here’s recap question 1 to warm up…</div>
+      </div>
+      <div class="chat-in">
+        <div class="fld">Message your AI tutor…</div>
+        <div class="snd">➤</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY / VALUES -->
+<section class="sec sec-cloud" id="why">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">Why SkillSpring</span>
+      <h2>Serious skills, without the serious price tag</h2>
+      <p>We started SkillSpring on one belief: not every student can access traditional higher education — but everyone deserves the chance to grow.</p>
+    </div>
+    <div class="val-grid">
+      <div class="val"><div class="vi">🎯</div><h3>Accessible</h3><p>Learn on your phone, at your pace, from anywhere in Malaysia. No campus, no commute.</p></div>
+      <div class="val"><div class="vi">💸</div><h3>Affordable</h3><p>Student-friendly prices and free trials so cost is never the reason you stop learning.</p></div>
+      <div class="val"><div class="vi">🛠️</div><h3>Practical</h3><p>Every course is project-based. You build things, not just watch videos.</p></div>
+      <div class="val"><div class="vi">📈</div><h3>Impactful</h3><p>Real skills that show up on your resume, in your grades and in your first job.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIP -->
+<section class="sec" id="partners">
+  <div class="wrap">
+    <div class="partner">
+      <div class="p-copy">
+        <span class="kicker">For schools &amp; universities</span>
+        <h2>Bring AI skills to your students — free to start</h2>
+        <p>Partner with SkillSpring to give your students free trial access to beginner AI courses. A value-added benefit for them, zero setup cost for you.</p>
+        <div class="stat-row">
+          <div><div class="n">Free</div><div class="l">trial for students</div></div>
+          <div><div class="n">15+</div><div class="l">campus partners</div></div>
+          <div><div class="n">1 form</div><div class="l">to get started</div></div>
+        </div>
+      </div>
+      <div class="p-actions">
+        <a href="#" class="btn btn-light btn-lg">Become a partner</a>
+        <a href="#" class="btn btn-light btn-lg" style="background:rgba(255,255,255,.16);color:#fff">Download info pack</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="sec sec-cloud" id="stories">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">Learner stories</span>
+      <h2>Real students. Real momentum.</h2>
+      <p>See how young Malaysians are using SkillSpring to get ahead.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“I thought AI was only for computer science students. Two weeks in, I built a study chatbot for my whole class. The AI tutor made it feel easy.”</p>
+        <div class="who"><div class="pf" style="background:#5cb646">A</div><div><div class="nm">Amira, 19</div><div class="rl">Foundation student, KL</div></div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“The career course helped me rewrite my resume with AI and I landed an internship. Best RM99 I’ve spent as a student.”</p>
+        <div class="who"><div class="pf" style="background:#1e4d78">J</div><div><div class="nm">Jason, 22</div><div class="rl">Final-year undergrad, PJ</div></div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“Affordable, in plain English, and I can learn on the LRT. SkillSpring fits my actual life, not the other way around.”</p>
+        <div class="who"><div class="pf" style="background:#c06a25">N</div><div><div class="nm">Nurul, 20</div><div class="rl">Diploma student, Shah Alam</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="final">
+  <div class="wrap">
+    <h2>Plant one skill today. Watch where it grows.</h2>
+    <p>Start your free trial — no credit card, no commitment. Just your first step into AI.</p>
+    <div class="fa">
+      <a href="#" class="btn btn-primary btn-lg">Start free trial</a>
+      <a href="#courses" class="btn btn-ghost btn-lg">See all courses</a>
+    </div>
+    <small>Join 12,000+ learners already growing with SkillSpring 🌱</small>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span class="s1">Skill</span><span class="s2">Spring<svg class="leaf" viewBox="0 0 24 24" fill="#5cb646"><path d="M12 2C6 6 4 12 6 18c6-2 10-8 12-16-3 1-5 3-6 6-1-2-1-4 0-6z"/></svg></span></a>
+        <p class="about">Education is the key to unlocking opportunities. We’re planting as many seeds as possible — one affordable AI course at a time.</p>
+        <div class="socials">
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2 1.6 3.6 3.5 4v2.6c-1.3 0-2.5-.3-3.5-.9v6.1c0 3.1-2.5 5.6-5.6 5.6S5.3 17.9 5.3 14.8 7.8 9.2 10.9 9.2c.3 0 .6 0 .9.1v2.7c-.3-.1-.6-.2-.9-.2-1.5 0-2.8 1.2-2.8 2.8s1.3 2.8 2.8 2.8 2.8-1.2 2.8-2.8V3h2.8z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.2-.4-4.7c-.2-.8-.9-1.5-1.7-1.7C18.4 5.2 12 5.2 12 5.2s-6.4 0-7.9.4c-.8.2-1.5.9-1.7 1.7C2 8.8 2 12 2 12s0 3.2.4 4.7c.2.8.9 1.5 1.7 1.7 1.5.4 7.9.4 7.9.4s6.4 0 7.9-.4c.8-.2 1.5-.9 1.7-1.7.4-1.5.4-4.7.4-4.7zM10 15V9l5.2 3L10 15z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5H3.6V21h3.3V8.5zM5.2 3.5A1.9 1.9 0 105.3 7a1.9 1.9 0 00-.1-3.8zM21 21h-3.3v-6.4c0-1.6-.6-2.6-2-2.6-1.1 0-1.7.7-2 1.4-.1.3-.1.6-.1 1V21H10.3V8.5h3.2v1.4c.5-.7 1.3-1.7 3.1-1.7 2.3 0 4 1.5 4 4.6V21z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Learn</h4>
+        <a href="#courses">All courses</a>
+        <a href="#">Beginner AI</a>
+        <a href="#">Career tracks</a>
+        <a href="#ai">AI tutor</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#why">About us</a>
+        <a href="#partners">For schools</a>
+        <a href="#stories">Stories</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="foot-col">
+        <h4>Get in touch</h4>
+        <a href="#">hello@skillspring.my</a>
+        <a href="#">+60 3-1234 5678</a>
+        <a href="#">Petaling Jaya, Selangor</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SkillSpring · Concept prototype for academic use</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CHATBOT -->
+<div class="fab">
+  <div class="fab-panel" id="fabPanel">
+    <div class="fab-head">
+      <div class="who">
+        <div class="av">✦</div>
+        <div><div class="nm">SkillSpring AI</div><div class="st">Typically replies instantly</div></div>
+      </div>
+    </div>
+    <div class="fab-body" id="fabBody">
+      <div class="bubble b-ai">Hey! 👋 I’m your SkillSpring AI tutor. Curious about AI but not sure where to start?</div>
+    </div>
+    <div class="fab-chips">
+      <button onclick="ask('Which course is best for a total beginner?')">I’m a total beginner</button>
+      <button onclick="ask('How much do courses cost?')">Course prices?</button>
+      <button onclick="ask('How does the free trial work?')">Free trial?</button>
+    </div>
+    <div class="fab-foot">
+      <div class="fld">Ask me anything…</div>
+      <div class="snd">➤</div>
+    </div>
+  </div>
+  <button class="fab-btn" id="fabBtn" aria-label="Open AI tutor">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+
+<script>
+  // mobile menu (prototype: reveals nav links)
+  document.querySelector('.menu-btn').addEventListener('click',function(){
+    var l=document.querySelector('.nav-links');
+    var open=l.style.display==='flex';
+    l.style.display=open?'none':'flex';
+    if(!open){l.style.position='absolute';l.style.flexDirection='column';l.style.top='74px';l.style.left='0';l.style.right='0';l.style.background='#fff';l.style.padding='20px 28px';l.style.borderBottom='1px solid #e4ebef';l.style.gap='18px';l.style.boxShadow='0 14px 40px rgba(14,42,71,.10)';}
+  });
+
+  // floating chatbot
+  var btn=document.getElementById('fabBtn'), panel=document.getElementById('fabPanel'), body=document.getElementById('fabBody');
+  btn.addEventListener('click',function(){panel.classList.toggle('open');});
+
+  var replies={
+    'Which course is best for a total beginner?':'Start with <b>AI for Absolute Beginners</b> 🌱 — no coding or maths needed. Most students finish in about a week!',
+    'How much do courses cost?':'Student prices start from just <b>RM79</b> per course, or RM19/month for full access. Way more affordable than a bootcamp 💸',
+    'How does the free trial work?':'Easy — no credit card needed. You get free access to a beginner course so you can try before you buy. Want me to start one for you?'
+  };
+  function ask(q){
+    var me=document.createElement('div');me.className='bubble b-me';me.textContent=q;body.appendChild(me);
+    body.scrollTop=body.scrollHeight;
+    setTimeout(function(){
+      var ai=document.createElement('div');ai.className='bubble b-ai';ai.innerHTML=replies[q]||'Great question! A SkillSpring advisor can help with that 😊';
+      body.appendChild(ai);body.scrollTop=body.scrollHeight;
+    },600);
+  }
+</script>
+</body>
+</html>
